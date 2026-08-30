@@ -328,22 +328,229 @@ h1 {
     }
 }
 
-@media (max-width: 768px) {
-    .slot-machine {
-        gap: 10px;
+/* Адаптивный дизайн */
+@media (max-width: 1024px) {
+    .container {
+        padding: 30px 20px;
     }
 
-    .slot-reel {
-        width: 80px;
-        height: 80px;
-        font-size: 3rem;
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+        border-radius: 15px;
     }
 
     h1 {
         font-size: 2rem;
     }
 
+    .balance-display {
+        padding: 12px 20px;
+        font-size: 1.2rem;
+    }
+
     .balance-value {
         font-size: 1.5rem;
+        margin: 0 5px;
+    }
+
+    .game-section {
+        padding: 20px 15px;
+    }
+
+    .game-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    /* Слот-машина на планшетах */
+    .slot-machine {
+        gap: 15px;
+    }
+
+    .slot-reel {
+        width: 100px;
+        height: 100px;
+        font-size: 3.5rem;
+    }
+
+    .bet-controls {
+        flex-wrap: wrap;
+    }
+
+    .bet-controls input {
+        width: 90px;
+        font-size: 1.1rem;
+    }
+
+    /* Блэкджек на планшетах */
+    .blackjack-table {
+        padding: 20px 15px;
+    }
+
+    .card {
+        width: 55px;
+        height: 75px;
+        font-size: 1.3rem;
+    }
+
+    .blackjack-controls {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .slot-result, .blackjack-result {
+        font-size: 1.3rem;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .balance-display {
+        padding: 10px 15px;
+        font-size: 1rem;
+        border-radius: 30px;
+    }
+
+    .balance-value {
+        font-size: 1.3rem;
+    }
+
+    .game-section {
+        padding: 15px 10px;
+        margin-bottom: 20px;
+    }
+
+    .game-section h2 {
+        font-size: 1.3rem;
+    }
+
+    /* Слот-машина на мобильных */
+    .slot-machine {
+        gap: 8px;
+    }
+
+    .slot-reel {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5rem;
+        border: 3px solid #ffd700;
+    }
+
+    .bet-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .bet-controls label {
+        font-size: 1.1rem;
+    }
+
+    .bet-controls input {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .btn-spin {
+        font-size: 1.1rem;
+        padding: 12px 30px;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .slot-info {
+        font-size: 0.85rem;
+    }
+
+    .slot-info p {
+        margin: 3px 0;
+    }
+
+    /* Блэкджек на мобильных */
+    .blackjack-table {
+        padding: 15px 10px;
+    }
+
+    .dealer-area h3, .player-area h3 {
+        font-size: 1.1rem;
+    }
+
+    .cards {
+        gap: 5px;
+        justify-content: center;
+    }
+
+    .card {
+        width: 45px;
+        height: 65px;
+        font-size: 1.1rem;
+    }
+
+    .blackjack-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .bet-input {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .bet-input input {
+        width: 100%;
+        max-width: 150px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .slot-result, .blackjack-result {
+        font-size: 1.1rem;
+        padding: 10px;
+    }
+
+    .btn-reset {
+        font-size: 1rem;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .slot-reel {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .card {
+        width: 40px;
+        height: 60px;
+        font-size: 1rem;
     }
 }
