@@ -1,0 +1,11 @@
+{
+  "name": "virtual-casino",
+  "version": "1.0.0",
+  "description": "Virtual casino with slot machine and blackjack",
+  "scripts": {
+    "start": "npx serve -s . -l 10000"
+  },
+  "keywords": ["casino", "game", "blackjack", "slots"],
+  "author": "Zakharov Ilya",
+  "license": "MIT"
+}
