@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #2d2d44 0%, #1f1f38 100%);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.balance-display {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #1a1a2e;
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+.balance-value {
+    font-size: 2rem;
+    margin: 0 10px;
+}
+
+.game-section {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.game-section h2 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-align: center;
+}
+
+/* Слот-машина */
+.slot-machine {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.slot-reel {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    border: 4px solid #ffd700;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+@keyframes spin {
+    0%, 100% { transform: rotateX(0deg); }
+    50% { transform: rotateX(360deg); }
+}
+
+.slot-reel.spinning {
+    animation: spin 0.5s ease-in-out;
+}
+
+.bet-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.bet-controls label {
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.bet-controls input {
+    width: 100px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    border: 2px solid #ffd700;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #1a1a2e;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-spin {
+    font-size: 1.3rem;
+    padding: 15px 40px;
+}
+
+.slot-result, .blackjack-result {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 50px;
+}
+
+.slot-result.win {
+    background: rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+    border: 2px solid #4caf50;
+}
+
+.slot-result.lose {
+    background: rgba(244, 67, 54, 0.3);
+    color: #f44336;
+    border: 2px solid #f44336;
+}
+
+.slot-result.jackpot {
+    background: rgba(255, 215, 0, 0.3);
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    animation: pulse 1s infinite;
+}
+
+.slot-info {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+}
+
+.slot-info p {
+    margin: 5px 0;
+}
+
+/* Блэкджек */
+.blackjack-table {
+    background: rgba(0, 100, 0, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    border: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.dealer-area, .player-area {
+    margin: 20px 0;
+}
+
+.dealer-area h3, .player-area h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+.cards {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 80px;
+    align-items: center;
+}
+
+.card {
+    width: 60px;
+    height: 85px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: dealCard 0.3s ease;
+}
+
+.card.red {
+    color: #d32f2f;
+}
+
+.card.black {
+    color: #000;
+}
+
+.card.hidden {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: transparent;
+}
+
+@keyframes dealCard {
+    from {
+        transform: translateY(-50px) rotateY(180deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) rotateY(0);
+        opacity: 1;
+    }
+}
+
+.blackjack-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.bet-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bet-input label {
+    color: #ffd700;
+    font-size: 1.2rem;
+}
+
+.bet-input input {
+    width: 100px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    border: 2px solid #ffd700;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+}
+
+.blackjack-result.win {
+    background: rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+    border: 2px solid #4caf50;
+}
+
+.blackjack-result.lose {
+    background: rgba(244, 67, 54, 0.3);
+    color: #f44336;
+    border: 2px solid #f44336;
+}
+
+.blackjack-result.draw {
+    background: rgba(255, 193, 7, 0.3);
+    color: #ffc107;
+    border: 2px solid #ffc107;
+}
+
+/* Кнопка сброса */
+.reset-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #e91e63 0%, #ff6090 100%);
+    color: white;
+    font-size: 1.2rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 768px) {
+    .slot-machine {
+        gap: 10px;
+    }
+
+    .slot-reel {
+        width: 80px;
+        height: 80px;
+        font-size: 3rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .balance-value {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Виртуальное Казино</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎰 Виртуальное Казино</h1>
+            <div class="balance-display">
+                <span class="balance-label">Баланс:</span>
+                <span class="balance-value" id="balance">1000</span>
+                <span class="currency">💰</span>
+            </div>
+        </header>
+
+        <!-- Секция слот-машины -->
+        <div class="game-section slot-section">
+            <h2>🎰 Однорукий бандит</h2>
+
+            <div class="slot-machine">
+                <div class="slot-reel" id="reel1">🍒</div>
+                <div class="slot-reel" id="reel2">🍋</div>
+                <div class="slot-reel" id="reel3">🍊</div>
+            </div>
+
+            <div class="bet-controls">
+                <label>Ставка:</label>
+                <input type="number" id="slotBet" value="10" min="10" max="100" step="10">
+                <button id="spinBtn" class="btn btn-spin">🎰 КРУТИТЬ</button>
+            </div>
+
+            <div class="slot-result" id="slotResult"></div>
+
+            <div class="slot-info">
+                <p>🎯 3 одинаковых = x10 | 2 одинаковых = x2</p>
+                <p>✨ 3 семерки 7️⃣ = ДЖЕКПОТ x50!</p>
+            </div>
+        </div>
+
+        <!-- Секция блэкджека -->
+        <div class="game-section blackjack-section">
+            <h2>🃏 Блэкджек (21)</h2>
+
+            <div class="blackjack-table">
+                <div class="dealer-area">
+                    <h3>Дилер <span id="dealerScore"></span></h3>
+                    <div class="cards" id="dealerCards"></div>
+                </div>
+
+                <div class="player-area">
+                    <h3>Вы <span id="playerScore"></span></h3>
+                    <div class="cards" id="playerCards"></div>
+                </div>
+            </div>
+
+            <div class="blackjack-controls">
+                <div class="bet-input">
+                    <label>Ставка:</label>
+                    <input type="number" id="bjBet" value="50" min="10" max="500" step="10">
+                </div>
+                <button id="dealBtn" class="btn">🎴 Раздать</button>
+                <button id="hitBtn" class="btn" disabled>✋ Взять карту</button>
+                <button id="standBtn" class="btn" disabled>🛑 Хватит</button>
+            </div>
+
+            <div class="blackjack-result" id="bjResult"></div>
+        </div>
+
+        <!-- Кнопка пополнения -->
+        <div class="reset-section">
+            <button id="resetBtn" class="btn btn-reset">💸 Пополнить баланс (+500)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
